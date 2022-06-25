@@ -1,4 +1,4 @@
-# PDDL -- Classical Planning Syntax
+# PDDL -- Classical Planning
 
 Here are some remarks about the plain PDDL syntax. As usual, copy and paste these patterns to make the overall code.
 
@@ -105,6 +105,23 @@ Here's the overall structure:
 )
 ```
 
+### Requirements
+
+🔗 for further information about the requirements, see [Planning.wiki](https://planning.wiki/ref/pddl/requirements)
+
+The section `(:requirements ...)` specifies the kind of "functionalities" you're going to use to define actions. The form of the statements depends on
+
+- the planner
+- and the kind of PDDL
+
+for classical planning it is typically applied `(:requirements :strips)`. Here are some other common options:
+
+- **[`:strips`](https://planning.wiki/ref/pddl/requirements#strips) -- basic requirement for all the PDDL projects**
+- [`:typing`](https://planning.wiki/ref/pddl/requirements#typing) -- the domain uses types
+- [`:adl`](https://planning.wiki/ref/pddl/requirements#adl) -- it corresponds to `(:requirements :strops :typing :disjunctive-preconditions :equality :quantified-preconditions :condition-effects)`
+
+See the link above if you need other requirements. Each requirement adds new syntaxes and features to your PDDL code!
+
 ### Action Syntax
 
 An action has three element:
@@ -123,11 +140,16 @@ An action has three element:
 		;; just list them
 		
 		;; other checkings
+		;; just list them
 	)
 	:effect (and 
-		;; il robot si sposta da A a B
-		(not (at-robot ?robot ?roomA))
-		(at-robot ?robot ?roomB)
+		;; NEGATIVE EFFECTS
+		;; just list them
+		;; (not (predicate ...))
+
+		;; AFFERMATIVE
+		;; just list them
+		;; (predicate ...)
 	)
 )
 
@@ -137,8 +159,41 @@ An action has three element:
 
 ☝️ see `(domain ???)` before : the problem statement refers to this domain through the domain name given here
 
-```lisp
+🔗 see [PDDL problem file](https://planning.wiki/ref/pddl/problem)
 
+A problem file is made up of 4 parts:
+
+- reference to the domain and name of the problem
+- a list of objects
+- init status
+- and the goal status
+
+The problema states: given these objects in the environment whose mechanics have been defined in the domain file, and given that initial condition, can you find a plan capable to make the goal statement true? 
+
+```lisp
+(define (problem ???problem_name???)
+    (:domain ???domain_name???)
+
+    (:objects
+        ;; just a listing of object names
+        obj1 obj2
+        obj3
+        obj4
+
+        obj5
+    )
+
+    (:init
+        ;; list true predicate INSTANCES (replace params with objects)
+        (on-site b s1)
+        (predicate ...)
+    )
+
+    (:goal (and
+            ;; list of AFFIRMATIVE predicate instances true
+        )
+    )
+)
 ```
 
 # ☝️ Good Practises and tricks
@@ -156,4 +211,5 @@ if `?a` has a object `?b`, then a predicate such as this `(has ?a ?b)` should be
 # 📎 Useful Links
 
 - [pddl editor online](http://editor.planning.domains) just to try a bit what the language can offer and how it works
+- [Planning.wiki](https://planning.wiki), a very good resource where to find infos about PDDL
 
