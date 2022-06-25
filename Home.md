@@ -11,3 +11,4 @@ Welcome to the ros-plan wiki!
 - [Planning.wiki](https://planning.wiki), a very good resource where to find infos about PDDL
 - [classical PDDL](https://planning.wiki/ref/pddl) syntax
 - a perspective upon the [types of PDDL](https://planning.wiki/guide/whatis/pddl)
+- the gitHub repository for [planning Wiki](https://github.com/nergmada/planning-wiki)
