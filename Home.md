@@ -2,10 +2,12 @@ Welcome to the ros-plan wiki!
 
 # Useful Links
 
-## Tools
+## Planners for PDDL
 
 - [pddl editor online](http://editor.planning.domains) just to try a bit what the language can offer and how it works
 - Not satisfied by that planner? Maybe you want a stand-alone planner running on a console or something like that? Well, [this page](https://planning.wiki/ref/planners/atoz) is what you need: it contains a list of a number of planners you can employ for your project!
+- Give a look even to the [IPC2018 submissions](https://bitbucket.org/ipc2018-classical/), with many other planners ready to be modified and used. 
+- also in [Competitions - ICAPS](https://www.icaps-conference.org/competitions/) maybe you can find some useful resource to exploit the power of PDDL
 
 ## About PDDL in general
 
