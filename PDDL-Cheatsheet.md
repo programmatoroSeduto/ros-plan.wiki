@@ -1,3 +1,7 @@
+# Some general remarks
+
+- **Closed World Assumption** : any predicate not explicitly stated as true is *false*. This means that each predicate is *false* when "instanced" at the beginning of the program. 
+
 # PDDL domain file template
 
 🔗 see [planning.wiki](https://planning.wiki), a awesome resource for learning what is needed to deal with PDDL. 
@@ -175,14 +179,46 @@
 
 ## how to define predicates
 
-```lisp
+In domain file: 
 
+```lisp
+;; syntax
+(:predicates
+    (<predicate_name> <argument_1> ... <argument_n>)
+)
+
+;; a simple example
+(:objects
+obj1 obj2
+obj3 ob3a - object
+obj4 - type-my
+
+obj5
+)
+
+;; an example
+(:predicates
+    (walls-built ?s - site)
+    (windows-fitted ?s - site)
+    (foundations-set ?s - site)
+    (cables-installed ?s - site)
+    (site-built ?s - site)
+    (on-site ?m - material ?s - site)
+    (material-used ?m - material)
+)
 ```
 
 ## logical expressions
 
 ```lisp
+;; and
+(and (...) (...) (...))
 
+;; or
+(or (...) (...) (...))
+
+;; not (your planner could not support it)
+(not (...))
 ```
 
 # PDDL2.1 fluents
@@ -190,19 +226,52 @@
 ## Define fluents
 
 ```lisp
+(:functions
+    (<variable_name> <parameter_name> - <object_type>)
+    ...
+    (<variable_name> <parameter_name> - <object_type>)
+)
 
+;; some example
+(:functions
+    (distance ?wp1 - waypoint ?wp2 - waypoint)
+)
+(:functions
+    (battery-level ?r - rover)
+)
 ```
 
 ## operations and expressions using Fluents
 
 ```lisp
+;; MAIN SYNTAX with <f1> <f2> fluents
+(<op> <f1> <f2>)
 
+;; simple operations (in actions)
+(+ <f1> <f2>)
+(- <f1> <f2>)
+(* <f1> <f2>)
+(/ <f1> <f2>)
+;; increase decrease (in actions)
+(increase <f1> <f2>)
+(decrease <f1> <f2>)
+
+;; comparisons (in preconditions and goals)
+(< <f1> <f2>)
+(<= <f1> <f2>)
+(> <f1> <f2>)
+(>= <f1> <f2>)
+(= <f1> <f2>)
 ```
 
 ## assigning fluents and init fluents
 
 ```lisp
+;; assignment (in actions, processes, events)
+(assign <f1> <f2>)
 
+;; init fluents (in (init ...) statement)
+(= <f1> <f2>)
 ```
 
 # PDDL typing
