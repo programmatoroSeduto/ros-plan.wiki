@@ -264,6 +264,12 @@ obj5
 (> <f1> <f2>)
 (>= <f1> <f2>)
 (= <f1> <f2>)
+
+;; continuous effects
+;;    use the symbol #t which is the frame time
+;; for instance, (use them in actions)
+(increase (fuel ?tank) #t)
+(decrease (battery ?battery) (* 5 #t))
 ```
 
 ## assigning fluents and init fluents
@@ -401,13 +407,50 @@ In the domain file:
 ## Overall structure
 
 ```lisp
-
+(:durative-action <action_name>
+    :parameters (<arguments>)
+    :duration (= ?duration <duration_number>)
+    :condition (logical_expression)
+    :effect (logical_expression)
+)
 ```
 
 ## New statements and expressions
 
-```lisp
+🔗 see also [`:condition` from planning.wiki](https://planning.wiki/ref/pddl21/domain#condition)
 
+```lisp
+;; === :duration statement === ;;
+;; action duration (<f> for a fluent or an expression involving fluents)
+:duration (= ?duration <f>)
+
+;; for example (also a numeric literal works well)
+:duration (= ?duration 10)
+
+
+;; === :condition statement === ;;
+;; START -- the condition must be true at the start of the 
+;;    action in order for the action to be applied
+(at start (at ?rover ?from-waypoint))
+
+;; END -- the condition must be true at the end of the action 
+;;    in order for the action to be applied
+(at end (>= (battery-amount ?rover) 0))
+
+;; OVER ALL -- the condition must be true throughout the action, 
+;;    including at the start and end
+(over all (can-move ?from-waypoint ?to-waypoint))
+
+
+;; === :effect statement === ;;
+;; the durative action can specify when to apply the effect
+;; for example,
+:effect
+    (and
+        (at start (not (at ?rover ?from-waypoint)))
+        (at start (decrease (battery-amount ?rover) 8))
+        (at end (at ?rover ?to-waypoint))
+        (at end (been-at ?rover ?to-waypoint)))
 ```
 
 # PDDL+ processes
