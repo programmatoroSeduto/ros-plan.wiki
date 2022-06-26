@@ -1,15 +1,106 @@
 # PDDL domain file template
 
+🔗 see [planning.wiki](https://planning.wiki), a awesome resource for learning what is needed to deal with PDDL. 
+
 ## classical PDDL 
 
 ```lisp
+(define (domain ???)
 
+(:requirements :strips :adl :typing)
+
+(:types
+;; o1 o2 o3 - type/object
+)
+
+(:predicates 
+;; (predicate-name ... ?pi1 ?pi2 ?pi3 - type ...)
+)
+
+;; === ACTIONS === ;;
+
+(:action ???action_name???
+	:parameters ( ???list_of_the_params??? )
+	:precondition (and 
+		;; trivial checkings
+		
+		;; other checkings
+	)
+	:effect (and 
+		;; NEGATIVE EFFECTS -- make them false
+		;; (not (predicate ...))
+
+		;; AFFERMATIVE -- make them true
+		;; (predicate ...)
+	)
+)
+
+)
 ```
 
-## PDDL+
+## PDDL+ domain file
 
 ```lisp
+(define (domain ???)
 
+(:requirements :strips :adl :typing :time)
+
+(:types
+;; o1 o2 o3 - type/object
+)
+
+(:predicates 
+;; (predicate-name ... ?pi1 ?pi2 ?pi3 - type ...)
+)
+
+(:functions
+;; (fluent-name ?p1 ?p2 ...)
+;; even with typing
+)
+
+;; === ACTIONS === ;;
+
+(:action ???action_name???
+	:parameters ( ???list_of_the_params??? )
+	:precondition (and 
+		;; trivial checkings
+		
+		;; other checkings
+	)
+	:effect (and 
+		;; NEGATIVE EFFECTS -- make them false
+		;; (not (predicate ...))
+
+		;; AFFERMATIVE -- make them true
+		;; (predicate ...)
+	)
+)
+
+;; === PROCESSES === ;;
+
+(:process ???process name???
+    :parameters (<params>)
+    :precondition (and
+        <predicates -- activation conditions>
+    )
+    :effect (and
+        <updates frame by frame (remember #t)>
+    )
+)
+
+;; === EVENTS === ;;
+
+(:process ???process name???
+    :parameters (<params>)
+    :precondition (and
+        <predicates -- trigger conditions>
+    )
+    :effect (and
+        <predicates -- effect>
+    )
+)
+
+)
 ```
 
 # PDDL Requirements
@@ -121,4 +212,223 @@
 
 ```lisp
 
+```
+
+# Examples
+
+## classical PDDL -- construction
+
+### Domain file
+
+```lisp
+(define
+    (domain construction)
+    (:extends building)
+    (:requirements :strips :typing)
+    (:types
+        site material - object
+        bricks cables windows - material
+    )
+    (:constants mainsite - site)
+
+    ;(:domain-variables ) ;deprecated
+
+    (:predicates
+        (walls-built ?s - site)
+        (windows-fitted ?s - site)
+        (foundations-set ?s - site)
+        (cables-installed ?s - site)
+        (site-built ?s - site)
+        (on-site ?m - material ?s - site)
+        (material-used ?m - material)
+    )
+
+    (:timeless (foundations-set mainsite))
+
+    ;(:safety
+        ;(forall
+        ;    (?s - site) (walls-built ?s)))
+        ;deprecated
+
+    (:action BUILD-WALL
+        :parameters (?s - site ?b - bricks)
+        :precondition (and
+            (on-site ?b ?s)
+            (foundations-set ?s)
+            (not (walls-built ?s))
+            (not (material-used ?b))
+        )
+        :effect (and
+            (walls-built ?s)
+            (material-used ?b)
+        )
+        ; :expansion ;deprecated
+    )
+
+    (:axiom
+        :vars (?s - site)
+        :context (and
+            (walls-built ?s)
+            (windows-fitted ?s)
+            (cables-installed ?s)
+        )
+        :implies (site-built ?s)
+    )
+
+    ;Actions omitted for brevity
+)
+```
+
+### Problem File
+
+```lisp
+(define
+    (problem buildingahouse)
+    (:domain construction)
+    ;(:situation <situation_name>) ;deprecated
+    (:objects
+        s1 - site
+        b - bricks
+        w - windows
+        c - cables
+    )
+    (:init
+        (on-site b s1)
+        (on-site c s1)
+        (on-site w s1)
+    )
+    (:goal (and
+            (walls-built ?s1)
+            (cables-installed ?s1)
+            (windows-fitted ?s1)
+        )
+    )
+)
+```
+
+## PDDL+ -- ballphysics
+
+### Domain file
+
+```lisp
+(define
+    (domain ballphysics)
+    (:requirements :time :typing)
+    (:types
+        ball - object
+    )
+    (:predicates
+        (held ?b - ball)
+    )
+    (:functions
+        (velocity ?b - ball)
+        (distance-to-floor ?b - ball)
+    )
+    (:process FALLING
+        :parameters (?b - ball)
+        :precondition (and
+            (not (held ?b))
+            (< (velocity ?b) 100)
+        )
+        :effect (and
+            (increase (velocity ?b) (* #t 9.8))
+            (decrease (distance-to-floor ?b) (* #t (velocity ?b)))
+        )
+    )
+    (:event HIT-GROUND
+        :parameters (?b - ball)
+        :precondition (and
+            (not (held ?b))
+            (<= (distance-to-floor ?b) 0)
+            (> (velocity ?b) 0)
+        )
+        :effect (
+            (assign (velocity ?b) (* -0.8 (velocity ?b)))
+        )
+    )
+
+    ; Actions omitted
+)
+```
+
+### Problem File
+
+same as PDDL2.1 ; what distinguishes PDDL+ from the other versions is the domain. 
+
+## PDDL2.1 -- rover-domain
+
+### Domain file
+
+```lisp
+(define (domain rover-domain)
+    (:requirements :durative-actions :fluents :duration-inequalities)
+    (:types rover waypoint)
+    (:functions
+        (battery-amount ?r - rover)
+        (sample-amount ?r - rover)
+        (recharge-rate ?r - rover)
+        (battery-capacity)
+        (sample-capacity)
+        (distance-travelled)
+    )
+    (:predicates
+        ... ; Predicates omitted
+	)
+
+    (:durative-action move
+        :parameters
+            (?r - rover
+             ?fromwp - waypoint
+             ?towp - waypoint)
+
+        :duration
+            (= ?duration 5)
+
+        :condition
+	        (and
+	            (at start (rover ?rover))
+	            (at start (waypoint ?from-waypoint))
+	            (at start (waypoint ?to-waypoint))
+	            (over all (can-move ?from-waypoint ?to-waypoint))
+	            (at start (at ?rover ?from-waypoint))
+	            (at start (> (battery-amount ?rover) 8)))
+
+        :effect
+	        (and
+	            (at end (at ?rover ?to-waypoint))
+	            (at end (been-at ?rover ?to-waypoint))
+	            (at start (not (at ?rover ?from-waypoint)))
+	            (at start (decrease (battery-amount ?rover) 8))
+                (at end (increase (distance-travelled) 5))
+                )
+	)
+    ... ; Additional actions omitted
+)
+```
+
+### Problem File
+
+```lisp
+(define
+    (problem rover1)
+    (:domain rover-domain)
+    (:objects
+        r1 r2 - rover
+        wp1 wp2 - waypoint
+    )
+    (:init
+        (= (battery-amount r1) 100)
+        (= (recharge-rate r1) 2.5)
+        ...
+    )
+    (:goal (and
+            ...
+        )
+    )
+    (:metric maximize (+
+            (battery-amount r1)
+            (battery-amount r2)
+        )
+    )
+)
 ```
