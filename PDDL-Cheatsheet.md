@@ -139,8 +139,36 @@
 
 # PDDL types
 
-```lisp
+🔗 see also [Object Types on planning.wiki](https://planning.wiki/ref/pddl/domain#object-types)
 
+```lisp
+;; === DOMAIN FILE ===
+
+;; types declaration
+(:types
+    site material - object
+    bricks cables windows - material
+)
+
+;; using types in predicates (see also listing and other syntactic variants)
+;;    valid also with fluents
+(material-used ?m - material)
+
+;; using types in actions, processes and events
+(:action MOVE-MATERIAL
+    :parameters (?s1 - site ?s2 - site ?m -material)
+    ...
+)
+
+;; === PROBLEM FILE ===
+
+;; using types in objects instances (with variants)
+(:objects
+	s1 - site
+	b - bricks
+	w - windows
+	c - cables
+)
 ```
 
 # PDDL predicates
