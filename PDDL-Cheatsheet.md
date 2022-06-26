@@ -280,14 +280,70 @@ obj5
 
 ## How to define types
 
-```lisp
+In the domain file: 
 
+```lisp
+;; syntax
+(:types
+    mytype1 
+    mytype2
+    ...
+)
+
+;; example
+(:types
+    site material - object
+    bricks cables windows - material
+)
 ```
 
 ## How to use types in params and instances
 
 ```lisp
+;; in predicates, see the example
+    (:predicates
+        (walls-built ?s - site)
+        (windows-fitted ?s - site)
+        (foundations-set ?s - site)
+        (cables-installed ?s - site)
+        (site-built ?s - site)
+        (on-site ?m - material ?s - site)
+        (material-used ?m - material)
+    )
 
+;; in action definitions, see the example
+    (:action BUILD-WALL
+        :parameters (?s - site ?b - bricks)
+        :precondition (and
+            (on-site ?b ?s)
+            (foundations-set ?s)
+            (not (walls-built ?s))
+            (not (material-used ?b))
+        )
+        :effect (and
+            (walls-built ?s)
+            (material-used ?b)
+        )
+        ; :expansion ;deprecated
+    )
+
+;; in fluents, see the example
+    (:functions
+        (battery-amount ?r - rover)
+        (sample-amount ?r - rover)
+        (recharge-rate ?r - rover)
+        (battery-capacity)
+        (sample-capacity)
+        (distance-travelled)
+    )
+
+;; in objects, see the example
+    (:objects
+        s1 - site
+        b - bricks
+        w - windows
+        c - cables
+    )
 ```
 
 # PDDL actions 
