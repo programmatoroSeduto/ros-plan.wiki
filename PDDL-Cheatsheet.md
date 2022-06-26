@@ -349,7 +349,51 @@ In the domain file:
 # PDDL actions 
 
 ```lisp
+;; === SYNTAX
+(:action <action_name>
+    :parameters (<argument_1> ... <argument_n>)
+    :precondition (<logical_expression>)
+    :effect (<logical_expression>)
+    ; :expansion
+)
 
+;; === classical PDDL example
+    (:action BUILD-WALL
+        :parameters (?s - site ?b - bricks)
+        :precondition (and
+            (on-site ?b ?s)
+            (foundations-set ?s)
+            (not (walls-built ?s))
+            (not (material-used ?b))
+        )
+        :effect (and
+            (walls-built ?s)
+            (material-used ?b)
+        )
+        ; :expansion ;deprecated
+    )
+
+;; === PDDL+ and PDDL2.1 example
+    ;; action to serve the cookie to the client OOG
+    (:action serve-cookie-OOG
+        :parameters (?who - client ?w - waiter ?p - position)
+        :precondition (and
+            (waiter-OOG-mode ?w)
+            (waiter-gripper-carry ?w)
+            (cookie-to ?who)
+            (waiter-client ?w ?who)
+            (pos-is-table ?p)
+            (waiter-at ?w ?p)
+            (client-at-table ?who ?p)
+        )
+        :effect (and
+            (not(cookie-to ?who))
+            (not (waiter-gripper-carry ?w)) (waiter-gripper-empty ?w)
+            (not (waiter-client ?w ?who))
+            (client-served ?who)
+            (assign (client-drinking-progress ?who) 4)
+        )
+    )
 ```
 
 # PDDL2.1 durative actions
