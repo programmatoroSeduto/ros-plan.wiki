@@ -2,6 +2,53 @@
 
 🔗 more info [here](https://planning.wiki)
 
+# Non standard classical PDDL features
+
+⚠️ Not widely supported. It depends on the planner. 
+
+## Object Types
+
+🔗 see [planning.wiki](https://planning.wiki/ref/pddl/domain#object-types)
+
+In classical PDDL you cannot give specifications about the objects in the worlds, since they are given in the problem statement. You can perform checks about the "type of the objects" (the "trivial checkings" to check before the main checks in each action precondition), but you cannot give objects neither characteristics of objects except by means of predicates. 
+
+some PDDL extension includes **types**: simply *give a type* to a parameter. Take into account only these small changes on the syntax of parameters and instances:
+
+- the requirement to use to apply the typing is `:typing`
+    
+- the domain contains a new tag `(types ...list of objects...)`. Each type could have a subtype; the most general (subsumed) type is `object`. 
+    
+    for example, 
+
+	```lisp
+	;; all the types here are objects
+	(:types
+		site material
+	)
+	
+	;; also this works
+	(:types
+		site - object
+		material
+	)
+	;; and other variations upon the same leitmotiv ...
+	
+	;; a bit cumbersome... you can sub-typing, but better to
+	;;    not use this functionality
+	(:types
+		site material - object
+		bricks cables windows - material
+	)
+	```
+
+- in order to specify the type of a generic parameter, write `?param - param_type`.
+    
+- in case of many params, simply list them before spcifying the type, or give a type for each of them. `?p1 ?p2 ?p3 - tp` or `?p1 - tp ?p2 - tp ?p3 - tp`. This syntax is required each time you have to declare a parameter: actions, predicates, ...
+    
+- do the same thing when you declare the object instances, for example `my-obj - tp`, or also with the listing, `o1 o2 o3 - tp`. Take into account that PDDL is tabulation-free, hence you can do everything you want with this syntax. 
+
+- if a type has not been specified, the type `object` is assumed, which is the uppermost class of objects. 
+
 # PDDL 2.1 -- temporal and numerical planning
 
 🔗 see [PDDL2.1 on planning.wiki](https://planning.wiki/ref/pddl21)
