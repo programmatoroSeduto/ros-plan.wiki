@@ -105,8 +105,37 @@
 
 # PDDL Requirements
 
-- ...
-- ...
+## Classical requirements
+
+🔗 see also [planning.wiki requirements for classical PDDL](https://planning.wiki/ref/pddl/requirements)
+
+```lisp
+(:requirements :strips :adl :typing)
+```
+
+## PDDL2.1 requirements
+
+🔗 see also [planning.wiki requirements for PDDL2.1](https://planning.wiki/ref/pddl21/req)
+
+```lisp
+;; the complete set
+(:requirements strips :adl :typing :durative-actions :fluents :duration-inequalities)
+
+;; the minimal set
+(:requirements :durative-actions :fluents :duration-inequalities)
+```
+
+## PDDL+ requirements
+
+🔗 see also [planning.wiki PDDL+](https://planning.wiki/ref/pddlplus), in partiular the examples. 
+
+```lisp
+;; complete 
+(:requirements :strips :adl :typing :time)
+
+;; minimal
+(:requirements :time :typing)
+```
 
 # PDDL types
 
