@@ -150,3 +150,72 @@ We could ask the planner to maximize or minimize a fluent or a list of fluents d
 ;; try to maximize something
 (:metric maximize (<numeric_operation>))
 ```
+
+# PDDL+
+
+It contains many features:
+
+- numerical flows
+- types
+- [**processes**](https://planning.wiki/ref/pddlplus/domain#processes) : they are "durative actions" with a unspecified duration, meaning that *the process keeps going as long as the preconditions are met*. Each frame, the process applies its effect on the state. 
+- [**Events**](https://planning.wiki/ref/pddlplus/domain#events) : an event is something "triggered" when the precondition becomes satisfied, and it is applied every time the precondition holds. 
+
+☝️ PDDL+ applies processes and events **in background**, meaning that a process or an event can be triggered every time a precondition becomes satisfied, regardless of the actions the planner could decide to apply. Hence, there are two levels in the planning: the actions (immediate) and the modelled dynamics of the world (the effects of an action and/or external actions by other actors). 
+
+☝️ a clever combination of processes and events lets to implement *durative actions*. 
+
+⚠️ the way PDDL+ works under the hood depends on the quality of the planner you're using for your project. *be careful*. 
+
+## Requirements
+
+🔗 see [requirements for PDDL+](https://planning.wiki/ref/pddlplus/domain#requirements)
+
+The typical configuration for a PDDL+ domain:
+
+```lisp
+(:requirements :strips :adl :typing :time)
+```
+
+In particular, `:time` includes processes and events in your code.
+
+## Processes
+
+🔗 see [processes on planning.wiki](https://planning.wiki/ref/pddlplus/domain#processes)
+
+A process starts when the preconditions are met, and goes on until the precondition is satisfied. The syntax is the same as the actions, but with another statement. 
+
+The symbol `#t` indicates the frame time, useful for continuous updates of the fluents. 
+
+```lisp
+(:process FALLING
+    :parameters (?b - ball)
+    :precondition (and
+        (not (held ?b))
+        (< (velocity ?b) 100)
+    )
+    :effect (and
+        (increase (velocity ?b) (* #t 9.8))
+        (decrease (distance-to-floor ?b) (* #t (velocity ?b)))
+    )
+)
+```
+
+## Events
+
+🔗 see [Events on Planning.wiki](https://planning.wiki/ref/pddlplus/domain#events)
+
+An event is triggered when the precondition is met. It could be triggered at each frame if the precondition keeps holding. 
+
+```lisp
+(:event HIT-GROUND
+    :parameters (?b - ball)
+    :precondition (and
+        (not (held ?b))
+        (<= (distance-to-floor ?b) 0)
+        (> (velocity ?b) 0)
+    )
+    :effect (
+        (assign (velocity ?b) (* -0.8 (velocity ?b)))
+    )
+)
+```
