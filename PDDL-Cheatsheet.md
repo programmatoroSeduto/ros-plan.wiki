@@ -177,6 +177,8 @@
 
 # PDDL predicates
 
+☝️  **Closed World Assumption** : any predicate not explicitly stated as true is *false*. This means that each predicate is *false* when "instanced" at the beginning of the program. 
+
 ## how to define predicates
 
 In domain file: 
