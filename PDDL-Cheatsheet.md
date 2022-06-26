@@ -198,23 +198,57 @@
 
 ## PDDL problem file template
 
-```lisp
+☝️ delete `(:metric ...)` if you're not dealing with PDDL2.1
 
-```
-
-## How to give a init state and a goal
+☝️ remember to replace `???`
 
 ```lisp
+(define
+(problem ???)
+(:domain ???)
 
+(:objects
+;; simple: obj (subsumed type object)
+;; simple with type: obj - type 
+;; list: o1 o2 o3
+;; list with type: o1 o2 o3 - type
+)
+
+(:init
+;; fluents:    (= (battery-amount r1) 100)
+;; predicates: (on-site building site1)
+)
+
+(:goal (and
+;; fluents:    (= (battery-amount r1) 100) or other comparisons
+;; predicates: (on-site building site1)
+))
+
+;; metrics available: maximize, minimze
+(:metric maximize 
+;; an expression involving fluents: +, -, *, /, one fluent fluent
+)
+
+)
 ```
 
 ### PDDL2.1 -- optimization metrics
 
-```lisp
+☝️ this is not a goal, but a optimization instead: the planner will do the best to keep the given quantity minimized or maximized depending on the metric.
 
+☝️ *only one statement `(metric ...)` for each problem file!* If you want to optimize two fluents, you should create a measure involving both to minimize or maximize. Not possible to optimize both separately. 
+
+```lisp
+;; try to minimize something
+(:metric minimize (<numeric_operation> ...))
+
+;; try to maximize something
+(:metric maximize (<numeric_operation> ...))
 ```
 
 # Examples
+
+⚠️ examples provided just to taste the flavour of PDDL; probably they won't work. Use then just for a practical syntax "memo". 
 
 ## classical PDDL -- construction
 
