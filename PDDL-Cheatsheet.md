@@ -455,14 +455,42 @@ In the domain file:
 
 # PDDL+ processes
 
-```lisp
+🔗 see [processes on planning.wiki](https://planning.wiki/ref/pddlplus/domain#processes)
 
+syntax identical to the one seen for the actions:
+
+```lisp
+(:process FALLING
+    :parameters (?b - ball)
+    :precondition (and
+        (not (held ?b))
+        (< (velocity ?b) 100)
+    )
+    :effect (and
+        (increase (velocity ?b) (* #t 9.8))
+        (decrease (distance-to-floor ?b) (* #t (velocity ?b)))
+    )
+)
 ```
 
 # PDDL+ events
 
-```lisp
+🔗 see [Events on Planning.wiki](https://planning.wiki/ref/pddlplus/domain#events)
 
+syntax identical to the one seen for the actions:
+
+```lisp
+(:event HIT-GROUND
+    :parameters (?b - ball)
+    :precondition (and
+        (not (held ?b))
+        (<= (distance-to-floor ?b) 0)
+        (> (velocity ?b) 0)
+    )
+    :effect (
+        (assign (velocity ?b) (* -0.8 (velocity ?b)))
+    )
+)
 ```
 
 # PDDL -- problem statement
