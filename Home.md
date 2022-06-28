@@ -19,3 +19,6 @@ Welcome to the ros-plan wiki!
 ## ROSplan docs
 
 - the official site of [ROSplan](https://kcl-planning.github.io/ROSPlan/)
+- [ROSplan on Gitub](https://github.com/KCL-Planning/ROSPlan)
+- [ROSplan demos on GitHub](https://github.com/KCL-Planning/rosplan_demos)
+- an alternative is the [ROS SMACH](http://wiki.ros.org/smach) framework
