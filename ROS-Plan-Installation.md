@@ -440,7 +440,8 @@ In file included from /root/test_ws/src/rosplan/rosplan_dependencies/rddl_parser
 🔗 [his branch](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel) should be a good base, already compiled for Kinetic.     
 
 ```bash
-git clone https://github.com/programmatoroSeduto/ros-plan -b rosplan-devel 
+# run this inside the root folder of the workspace
+git clone https://github.com/programmatoroSeduto/ros-plan -b rosplan-devel .
 git remote add repo https://github.com/programmatoroSeduto/ros-plan
 
 ```
