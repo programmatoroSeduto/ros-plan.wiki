@@ -1,4 +1,4 @@
-# ROS Plan -- a practical short guide
+⚠️ Unfortunately, *ROS Plan is currently compatible only with ROS Kinetic, Hidra and Indigo, and not for ROS Noetic*. ⚠️ 
 
 🔗 the main doc page of [ROS Plan](https://kcl-planning.github.io/ROSPlan/documentation/)
 
