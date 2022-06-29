@@ -445,3 +445,5 @@ git clone https://github.com/programmatoroSeduto/ros-plan -b rosplan-devel .
 git remote add repo https://github.com/programmatoroSeduto/ros-plan
 
 ```
+
+The package is ready to be used. `catkin_make` doesn't recompile a package already compiled, hence it should work. 
