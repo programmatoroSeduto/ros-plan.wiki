@@ -435,3 +435,12 @@ In file included from /root/test_ws/src/rosplan/rosplan_dependencies/rddl_parser
 
 **ROSPlan is compatible with Kinetic only!** Wonderful...
 
+## ISSUE 5 -- time for workarounds!
+
+🔗 [his branch](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel) should be a good base, already compiled for Kinetic.     
+
+```bash
+git clone https://github.com/programmatoroSeduto/ros-plan -b rosplan-devel 
+git remote add repo https://github.com/programmatoroSeduto/ros-plan
+
+```
