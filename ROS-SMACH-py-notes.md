@@ -1,5 +1,7 @@
 ⚠️ Not yet reviewed, in Italian ⚠️ 
 
+⚠️ py code inside this document has been not *templated*. Need for a review here. ⚠️ 
+
 🔗 [Official Site of ROS SMACH](http://wiki.ros.org/smach)
 
 🔗 [SMACH on GitHub](https://github.com/ros/executive_smach)
