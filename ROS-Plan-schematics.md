@@ -404,3 +404,8 @@ Launch file parameters:
 # Flow -- from KB to Planner Interface
 
 ![tutorial_02](https://user-images.githubusercontent.com/49157912/176657362-2268d031-607c-4f0a-a280-1d8ae03cdaf7.png)
+
+# Flow -- KB -- arsing interface -- plan dispatch
+
+![tutorial_03](https://user-images.githubusercontent.com/49157912/176685669-fe6ff780-86ff-4989-af4a-ae6ac2949f0f.png)
+
