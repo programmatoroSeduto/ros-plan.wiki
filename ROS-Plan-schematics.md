@@ -372,6 +372,11 @@ respawn="false" output="$(arg output)">
 </node>
 ```
 
+Remarks:
+
+- `planner_topic` -- the input topic
+- `plan_topic` -- the output of the parsing interface
+
 # Plan Dispatch
 
 ## Plan Dispatch -- Schematic
