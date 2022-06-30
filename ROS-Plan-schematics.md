@@ -310,7 +310,7 @@ smt_planner_interface
 tfd_planner_interface
 -->
 <node name="$(arg node_name)" pkg="rosplan_planning_system" type="popf_planner_interface" 
-	respawn="false" output="$(arg output) />
+	respawn="false" output="$(arg output)" />
 ```
 
 ### Trigger the planning
