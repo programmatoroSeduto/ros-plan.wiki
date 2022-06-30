@@ -510,6 +510,41 @@ Remarks:
 - `action_dispatch_topic` -- specifies the topic on which the action messages will be published
 - `action_feedback_topic` --  specifies the topic on the failure or completion of actions will be published
 
+### How to call a simulated action
+
+```xml
+<include file="$(find rosplan_planning_system)/launch/includes/simulated_action.launch" >
+	<arg name="pddl_action_name" value="your_action_name" />
+</include>
+```
+
+This launch file contains these XML declarations here:
+
+```xml
+<?xml version="1.0"?>
+<launch>
+
+	<!-- arguments -->
+	<arg name="pddl_action_name" />
+	<arg name="action_duration"		default="0.0" />
+	<arg name="action_probability"	default="1.0" />
+	<arg name="knowledge_base"		default="rosplan_knowledge_base" />
+	<arg name="action_dispatch_topic"	default="/rosplan_plan_dispatcher/action_dispatch" />
+	<arg name="action_feedback_topic"	default="/rosplan_plan_dispatcher/action_feedback" />
+
+	<!-- simulated action -->
+	<node name="rosplan_interface_$(arg pddl_action_name)" pkg="rosplan_planning_system" type="simulatedAction" respawn="false" output="screen">
+		<param name="knowledge_base"		value="$(arg knowledge_base)" />
+		<param name="pddl_action_name"		value="$(arg pddl_action_name)" />
+		<param name="action_duration"		value="$(arg action_duration)" />
+		<param name="action_probability"	value="$(arg action_probability)" />
+		<param name="action_dispatch_topic" value="$(arg action_dispatch_topic)" />
+		<param name="action_feedback_topic" value="$(arg action_feedback_topic)" />
+	</node>
+
+</launch>
+```
+
 # Flow -- KB to Problem Interface
 
 ![tutorial_01](https://user-images.githubusercontent.com/49157912/176647999-13f7a1b4-d061-4a42-b0cb-51b99302191c.png)
