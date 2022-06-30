@@ -4,7 +4,7 @@
 
 🔗 the gitHub page of [ROS Plan](https://github.com/KCL-Planning/ROSPlan)
 
-# ⚙️ HOW TO Install ROS Plan
+# ⚙️ HOW TO Install ROS Plan -- nightmare mode ON
 
 ## ISSUE 1 -- trying the instructions directly from ROS Plan
 
@@ -2429,3 +2429,16 @@ Install space: /root/ws/install
 #### Running command: "make -j12 -l12" in "/root/ws/build"
 ####
 ```
+
+**THE OUTPUT IS THE SAME, AND THE COMPILATION GOES WELL!**
+
+# ⚙️ HOW TO Install ROS Plan -- SOLUTION
+
+1. clone the ROSplan package from [here](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel2)
+    
+    ```bash
+    git clone https://github.com/programmatoroSeduto/ros-plan.git -b rosplan-devel2
+    ```
+
+2. compile the workspace with `catkin_make`: it should return some warning, even if it will compile successfully. 
+
