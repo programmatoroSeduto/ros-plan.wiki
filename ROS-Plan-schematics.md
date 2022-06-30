@@ -568,27 +568,38 @@ A action effect is structured as a class with a constructor and a public functio
 
 The header file shall be placed into the folder `/include/pkgname` of your package, and implemented into the `src` folder, exactly as a library. 
 
-**Header template:**
+**Header template:** (file `actionname.h`)
 
 ```c++
 #include <ros/ros.h>
 #include <vector>
 #include <unistd.h>
 
+#define ROSPLAN_ACTION_NAME ???actionname???
+
 #include "rosplan_action_interface/RPActionInterface.h"
-#include "my_rosplan_interface/my_action.h"
+#include "rosplan_dispatch_msgs/ActionDispatch.h"
+/*
+#actionDispatch message
+int32 action_id
+int32 plan_id
+string name
+diagnostic_msgs/KeyValue[] parameters
+float32 duration
+float32 dispatch_time
+*/
 
 #ifndef KCL_???actionname???
 #define KCL_???actionname???
 
 namespace KCL_rosplan {
 
-	class RPTutorialInterface: public RPActionInterface
+	class RP_???actionname??? : public RPActionInterface
 	{
 	public:
 
 		/* constructor */
-		RPTutorialInterface( ros::NodeHandle &nh );
+		RP_???actionname???( ros::NodeHandle &nh );
 
 		/* listen to and process action_dispatch topic */
 		bool concreteCallback(
@@ -598,20 +609,30 @@ namespace KCL_rosplan {
 #endif
 ```
 
-**Class Definition Template:**
+**Class Definition Template:** (file `actionname.cpp`)
 
 ```c++
 #include "pkg/actionname.h"
+#include "rosplan_dispatch_msgs/ActionDispatch.h"
+/*
+#actionDispatch message
+int32 action_id
+int32 plan_id
+string name
+diagnostic_msgs/KeyValue[] parameters
+float32 duration
+float32 dispatch_time
+*/
 
 namespace KCL_rosplan 
 {
 
-	MyActionInterface::MyActionInterface( ros::NodeHandle &nh ) 
+	RP_???actionname???::RP_???actionname???( ros::NodeHandle &nh ) 
 	{
 		// TODO class constructor
 	}
 
-	bool MyActionInterface::concreteCallback(
+	bool RP_???actionname???::concreteCallback(
 		const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg ) 
 	{
 		// TODO implementation of the action
@@ -623,17 +644,23 @@ namespace KCL_rosplan
 
 int main(int argc, char **argv) 
 {
-	ros::init(argc, argv, "my_rosplan_action", ros::init_options::AnonymousName);
+	ros::init(argc, argv, ROSPLAN_ACTION_NAME, ros::init_options::AnonymousName);
 	ros::NodeHandle nh("~");
 	
 	// create PDDL action publisher
-	KCL_rosplan::MyActionInterface my_aci(nh);
+	KCL_rosplan::RP_???actionname??? ac( nh );
 	
 	// run the node
-	my_aci.runActionInterface();
+	ac.runActionInterface();
 	
 	return 0;
 }
+```
+
+**How to launch the action server implementing the aciton:**
+
+```xml
+
 ```
 
 # Flow -- KB to Problem Interface
