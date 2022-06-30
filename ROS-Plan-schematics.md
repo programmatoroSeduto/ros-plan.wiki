@@ -23,9 +23,46 @@ Some remark:
 
 # Knowledge Base
 
+## Knowledge Base -- Schematic
+
 ![rosplan_knowledge_base](https://user-images.githubusercontent.com/49157912/176646109-e381b448-ff35-42fe-8ae9-d6eebce356a0.png)
 
-## Launch File Statement
+## Services and topics
+
+**topics:**
+
+```
+/rosplan_knowledge_base/pddl_action_parameters
+/rosplan_knowledge_base/status/update
+```
+
+**services:**
+
+```
+/rosplan_knowledge_base/clear
+/rosplan_knowledge_base/domain/functions
+/rosplan_knowledge_base/domain/name
+/rosplan_knowledge_base/domain/operator_details
+/rosplan_knowledge_base/domain/operators
+/rosplan_knowledge_base/domain/predicate_details
+/rosplan_knowledge_base/domain/predicates
+/rosplan_knowledge_base/domain/types
+/rosplan_knowledge_base/get_loggers
+/rosplan_knowledge_base/query_state
+/rosplan_knowledge_base/set_logger_level
+/rosplan_knowledge_base/state/functions
+/rosplan_knowledge_base/state/goals
+/rosplan_knowledge_base/state/instances
+/rosplan_knowledge_base/state/metric
+/rosplan_knowledge_base/state/propositions
+/rosplan_knowledge_base/state/timed_knowledge
+/rosplan_knowledge_base/update
+/rosplan_knowledge_base/update_array
+/rosplan_knowledge_base/update_constraints_oneof
+/rosplan_knowledge_base/update_sensed_predicates
+```
+
+## Launch File Statements
 
 Launch file parameters:
 
@@ -67,7 +104,26 @@ Remarks:
 
 # Problem Interface
 
+## Problem Interface -- schematics
+
 ![rosplan_problem_interface](https://user-images.githubusercontent.com/49157912/176646168-80244a57-2a67-4526-953c-dc2437410056.png)
+
+## Topics and Services
+
+**topics:**
+
+```
+/rosplan_problem_interface/problem_instance
+```
+
+**services:**
+
+```
+/rosplan_problem_interface/get_loggers
+/rosplan_problem_interface/problem_generation_server
+/rosplan_problem_interface/problem_generation_server_params
+/rosplan_problem_interface/set_logger_level
+```
 
 ## Launch File Statement
 
