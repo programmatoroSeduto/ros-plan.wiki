@@ -110,7 +110,7 @@ Remarks:
 
 ## Topics and Services
 
-**topics:**
+**topics:** just one, which transmits the loaded plan. 
 
 ```
 /rosplan_problem_interface/problem_instance
@@ -152,6 +152,65 @@ Launch file parameters:
 
 </include>
 ```
+
+### How to trigger the problem generation
+
+The launch file just initializes the node `problem_interface`. In order to generate the plan, you have to call this service:
+
+```bash
+rosservice call /rosplan_problem_interface/problem_generation_server
+```
+
+here are some infos about this service:
+
+```
+# rosservice info /rosplan_problem_interface/problem_generation_server
+Node: /rosplan_problem_interface
+URI: rosrpc://4eb7a141a7c0:46617
+Type: std_srvs/Empty
+Args: 
+```
+
+### How to trigger the problem generation -- using parameters
+
+The service lets you to specify the problem file you want to load. bash command:
+
+```bash
+rosservice call /rosplan_problem_interface/problem_generation_server_params "problem_path: 'your/problem/path.pddl'
+problem_string_response: false" 
+```
+
+parameters: (message type: `rosplan_dispatch_msgs/ProblemService`)
+
+- `problem_path` : string (the path of the problem file)
+- `problem_string_response` : bool (???)
+
+here are some infos about this service:
+
+```bash
+# rosservice info /rosplan_problem_interface/problem_generation_server_params 
+Node: /rosplan_problem_interface
+URI: rosrpc://4eb7a141a7c0:46617
+Type: rosplan_dispatch_msgs/ProblemService
+Args: problem_path problem_string_response
+
+# rossrv show rosplan_dispatch_msgs/ProblemService
+string problem_path
+bool problem_string_response
+---
+bool problem_generated
+string problem_string
+```
+
+### Inspect the problem file
+
+The problem file is transmitted through the topic `/rosplan_problem_interface/problem_instance`. To inspect it via console, here's the command:
+
+```bash
+rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
+```
+
+`-p` simply prints the output in a more pretty format, nothing special. `-n 1` print just one message (each message is the same). 
 
 # Planner Interface
 
