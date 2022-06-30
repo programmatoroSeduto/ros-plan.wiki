@@ -138,7 +138,7 @@ Launch file parameters:
 	default="problem_instance" />
 ```
 
-**How to launch the knowledge base:**
+**How to launch the Problem Interface:**
 
 ```xml
 <!-- problem generation -->
@@ -214,17 +214,68 @@ rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
 
 # Planner Interface
 
+## Planner Interface -- Schematic
+
 ![rosplan_planner_interface](https://user-images.githubusercontent.com/49157912/176646209-d46902ed-7610-4ffa-886b-520de8fc6565.png)
+
+## Launch File Statement
+
+Launch file parameters:
+
+```xml
+
+```
+
+**How to launch the component:**
+
+```xml
+
+```
 
 # Parsing Interface
 
+## Parsing Interface -- Schematic
+
 ![rosplan_parsing_interface](https://user-images.githubusercontent.com/49157912/176646262-d97171a4-0dbd-4a34-9e22-725313c48ab5.png)
+
+## Launch File Statement
+
+Launch file parameters:
+
+```xml
+
+```
+
+**How to launch the component:**
+
+```xml
+
+```
 
 # Plan Dispatch
 
+## Plan Dispatch -- Schematic
+
 ![rosplan_dispatch_interface](https://user-images.githubusercontent.com/49157912/176646320-655c6d57-f3ef-4901-a704-cccc8b9f6733.png)
+
+## Launch File Statement
+
+Launch file parameters:
+
+```xml
+
+```
+
+**How to launch the component:**
+
+```xml
+
+```
 
 # Flow -- KB to Problem Interface
 
 ![tutorial_01](https://user-images.githubusercontent.com/49157912/176647999-13f7a1b4-d061-4a42-b0cb-51b99302191c.png)
 
+# Flow -- from KB to Planner Interface
+
+![tutorial_02](https://user-images.githubusercontent.com/49157912/176657362-2268d031-607c-4f0a-a280-1d8ae03cdaf7.png)
