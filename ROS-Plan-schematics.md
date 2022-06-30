@@ -27,7 +27,7 @@ Some remark:
 
 ![rosplan_knowledge_base](https://user-images.githubusercontent.com/49157912/176646109-e381b448-ff35-42fe-8ae9-d6eebce356a0.png)
 
-## Services and topics
+## Topics and Services
 
 **topics:**
 
