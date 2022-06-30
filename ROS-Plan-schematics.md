@@ -660,7 +660,18 @@ int main(int argc, char **argv)
 **How to launch the action server implementing the aciton:**
 
 ```xml
+<node name="rosplan_interface_??actionname???" pkg="???" type="???" 
+	respawn="false" output="screen">
 
+	<arg name="pddl_action_name" value="???" />
+	<arg name="action_duration" value="0.0" />
+	<arg name="action_probability" value="1.0" />
+	
+	<arg name="knowledge_base" default="rosplan_knowledge_base" />
+	<arg name="action_dispatch_topic" default="/rosplan_plan_dispatcher/action_dispatch" />
+	<arg name="action_feedback_topic" default="/rosplan_plan_dispatcher/action_feedback" />
+
+</node>
 ```
 
 # Flow -- KB to Problem Interface
