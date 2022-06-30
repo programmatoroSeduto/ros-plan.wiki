@@ -520,6 +520,19 @@ A simulated action is a stub implementation of an action effect, just to test th
 </include>
 ```
 
+Complete definition:
+
+```xml
+<include file="$(find rosplan_planning_system)/launch/includes/simulated_action.launch" >
+	<arg name="pddl_action_name" value="action_man" />
+	<arg name="action_duration" value="0.0" />
+	<arg name="action_probability" value="1.0" />
+	<arg name="knowledge_base" default="rosplan_knowledge_base" />
+	<arg name="action_dispatch_topic" default="/rosplan_plan_dispatcher/action_dispatch" />
+	<arg name="action_feedback_topic" default="/rosplan_plan_dispatcher/action_feedback" />
+</include>
+```
+
 This launch file contains these XML declarations here:
 
 ```xml
