@@ -433,13 +433,13 @@ In file included from /root/test_ws/src/rosplan/rosplan_dependencies/rddl_parser
 
 🔗 here's a [promising post](https://github.com/gerardcanal/rddl_parser/issues/1) about this problem in Noetic. 
 
+🔗 in particular, here's the [pull request for Noetic](https://github.com/KCL-Planning/ROSPlan/pull/268/files)
+
 **ROSPlan is compatible with Kinetic only!** Wonderful...
 
 ## ISSUE 5 -- time for workarounds!
 
 🔗 [his branch](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel) should be a good base, already compiled for Kinetic.  
-
-🔗 in particular, here's the [pull request for Noetic](https://github.com/KCL-Planning/ROSPlan/pull/268/files)
 
 ```bash
 # run this inside the root folder of the workspace
