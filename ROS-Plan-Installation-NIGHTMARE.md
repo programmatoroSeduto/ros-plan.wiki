@@ -8,7 +8,7 @@
 
 ## ISSUE 1 -- trying the instructions directly from ROS Plan
 
-🔗 in particular see the [README, Installation](https://github.com/KCL-Planning/ROSPlan)
+🔗 in particular see the [README, Installation](https://github.com/KCL-Planning/ROSPlan#installation)
 
 ```bash
 sudo apt install flex bison freeglut3-dev libbdd-dev python-catkin-tools ros-$ROS_DISTRO-tf2-bullet
