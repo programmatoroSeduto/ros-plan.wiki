@@ -1,5 +1,7 @@
 ⚠️ Unfortunately, *ROS Plan is currently compatible only with ROS Kinetic, Hidra and Indigo, and not for ROS Noetic*. ⚠️ 
 
+💡 [here](https://github.com/programmatoroSeduto/ros-plan/wiki/ROS-Plan-Installation-NIGHTMARE#%EF%B8%8F-how-to-install-ros-plan----solution) you can find a working solution.
+
 🔗 the main doc page of [ROS Plan](https://kcl-planning.github.io/ROSPlan/documentation/)
 
 🔗 the gitHub page of [ROS Plan](https://github.com/KCL-Planning/ROSPlan)
