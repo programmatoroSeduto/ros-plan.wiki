@@ -11,6 +11,12 @@
 	default="screen" />
 <arg name="problem_instance_topic"
 	default="problem_instance" />
+<arg name="planner_out_topic"
+	default="planner_output" />
+<arg name="node_name"
+	default="node_name" />
+<arg name="data_path"
+	default="$(find pkg)/data" />
 ```
 
 # Overall Arch
@@ -218,6 +224,20 @@ rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
 
 ![rosplan_planner_interface](https://user-images.githubusercontent.com/49157912/176646209-d46902ed-7610-4ffa-886b-520de8fc6565.png)
 
+## Topics and Services
+
+**topics:**
+
+```
+
+```
+
+**services:**
+
+```
+
+```
+
 ## Launch File Statement
 
 Launch file parameters:
@@ -238,6 +258,20 @@ Launch file parameters:
 
 ![rosplan_parsing_interface](https://user-images.githubusercontent.com/49157912/176646262-d97171a4-0dbd-4a34-9e22-725313c48ab5.png)
 
+## Topics and Services
+
+**topics:**
+
+```
+
+```
+
+**services:**
+
+```
+
+```
+
 ## Launch File Statement
 
 Launch file parameters:
@@ -257,6 +291,20 @@ Launch file parameters:
 ## Plan Dispatch -- Schematic
 
 ![rosplan_dispatch_interface](https://user-images.githubusercontent.com/49157912/176646320-655c6d57-f3ef-4901-a704-cccc8b9f6733.png)
+
+## Topics and Services
+
+**topics:**
+
+```
+
+```
+
+**services:**
+
+```
+
+```
 
 ## Launch File Statement
 
