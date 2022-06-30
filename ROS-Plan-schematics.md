@@ -512,6 +512,8 @@ Remarks:
 
 ### How to call a simulated action
 
+A simulated action is a stub implementation of an action effect, just to test the system. 
+
 ```xml
 <include file="$(find rosplan_planning_system)/launch/includes/simulated_action.launch" >
 	<arg name="pddl_action_name" value="your_action_name" />
