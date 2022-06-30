@@ -378,6 +378,79 @@ Remarks:
 - `planner_topic` -- the input topic
 - `plan_topic` -- the output of the parsing interface
 
+### Trigger the plan parsing
+
+In order to trigger a plan parsing on a plan already available on the topic from the planner, use this:
+
+```bash
+rosservice call /rosplan_parsing_interface/parse_plan
+
+# rosservice info /rosplan_parsing_interface/parse_plan
+Node: /rosplan_parsing_interface
+URI: rosrpc://4eb7a141a7c0:36303
+Type: std_srvs/Empty
+Args: 
+```
+
+### Trigger a plan parsing from file
+
+Use the service `/rosplan_parsing_interface/parse_plan_from_file` as follows:
+
+```bash
+rosservice call /rosplan_parsing_interface/parse_plan_from_file "plan_path: '[...]/plan_tutorial_03.pddl'"
+
+```
+
+### Get the parsed plan
+
+The parsed plan is an array of fully specified actions. 
+
+```bash
+rostopic echo /rosplan_parsing_interface/complete_plan -n 1
+```
+
+the returned message is similar to this one: (message type: `CompletePlan`)
+
+```
+plan: 
+  - 
+    action_id: 0
+    name: undock
+    parameters: 
+      - 
+        key: v
+        value: kenny
+      - 
+        key: wp
+        value: wp1
+    duration: 10.0
+    dispatch_time: 0.0
+  - 
+    action_id: 1
+    name: localise
+    parameters: 
+      - 
+        key: v
+        value: kenny
+    duration: 60.0
+    dispatch_time: 10.0010004044
+```
+
+Message type:
+
+```bash
+# rosmsg show rosplan_dispatch_msgs/CompletePlan
+
+rosplan_dispatch_msgs/ActionDispatch[] plan
+  int32 action_id
+  string name
+  diagnostic_msgs/KeyValue[] parameters
+    string key
+    string value
+  float32 duration
+  float32 dispatch_time
+```
+
 # Plan Dispatch
 
 ## Plan Dispatch -- Schematic
