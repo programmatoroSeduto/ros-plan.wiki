@@ -452,7 +452,9 @@ The package is ready to be used. `catkin_make` doesn't recompile a package alrea
 
 **...no, it sill doesn't work.**
 
-## ISSUE 6 -- an example of successful compilation
+## ISSUE 6 -- an example of successful compilation Vs a failed compilation
+
+### Working example
 
 🔗 see [this Docker](https://hub.docker.com/r/carms84/exproblab)
 
@@ -1377,4 +1379,20 @@ Install space: /root/another_ws/install
 ####
 #### Running command: "make -j12 -l12" in "/root/another_ws/build"
 ####
+```
+
+### Not working example
+
+same procedure, with the same package already available in the previously tested container. 
+
+Console output:
+
+```
+
+```
+
+Log output:
+
+```
+
 ```
