@@ -1,3 +1,0 @@
-# ROS Plan Crash Course
-
-...
