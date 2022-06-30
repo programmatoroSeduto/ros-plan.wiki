@@ -560,6 +560,82 @@ This launch file contains these XML declarations here:
 </launch>
 ```
 
+### How to implement a action effect in C++
+
+☝️ each action effect *is* a stadalone node. 
+
+A action effect is structured as a class with a constructor and a public function `concreteCallback` implementing the functionality related to the action to perform. 
+
+The header file shall be placed into the folder `/include/pkgname` of your package, and implemented into the `src` folder, exactly as a library. 
+
+**Header template:**
+
+```c++
+#include <ros/ros.h>
+#include <vector>
+#include <unistd.h>
+
+#include "rosplan_action_interface/RPActionInterface.h"
+#include "my_rosplan_interface/my_action.h"
+
+#ifndef KCL_???actionname???
+#define KCL_???actionname???
+
+namespace KCL_rosplan {
+
+	class RPTutorialInterface: public RPActionInterface
+	{
+	public:
+
+		/* constructor */
+		RPTutorialInterface( ros::NodeHandle &nh );
+
+		/* listen to and process action_dispatch topic */
+		bool concreteCallback(
+			const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg );
+	};
+}
+#endif
+```
+
+**Class Definition:**
+
+```c++
+#include "pkg/actionname.h"
+
+namespace KCL_rosplan 
+{
+
+	MyActionInterface::MyActionInterface( ros::NodeHandle &nh ) 
+	{
+		// TODO class constructor
+	}
+
+	bool MyActionInterface::concreteCallback(
+		const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg ) 
+	{
+		// TODO implementation of the action
+		
+		return true;
+	}
+
+}
+
+int main(int argc, char **argv) 
+{
+	ros::init(argc, argv, "my_rosplan_action", ros::init_options::AnonymousName);
+	ros::NodeHandle nh("~");
+	
+	// create PDDL action publisher
+	KCL_rosplan::MyActionInterface my_aci(nh);
+	
+	// run the node
+	my_aci.runActionInterface();
+	
+	return 0;
+}
+```
+
 # Flow -- KB to Problem Interface
 
 ![tutorial_01](https://user-images.githubusercontent.com/49157912/176647999-13f7a1b4-d061-4a42-b0cb-51b99302191c.png)
