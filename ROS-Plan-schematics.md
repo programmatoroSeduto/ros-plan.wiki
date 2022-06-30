@@ -226,16 +226,37 @@ rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
 
 ## Topics and Services
 
-**topics:**
+**topics:** (the node implements an action, because the planner could require a lot of time to find a plan)
 
 ```
+# from the include
+/rosplan_planner_interface/planner_output
+/rosplan_planner_interface/start_planning/cancel
+/rosplan_planner_interface/start_planning/feedback
+/rosplan_planner_interface/start_planning/goal
+/rosplan_planner_interface/start_planning/result
+/rosplan_planner_interface/start_planning/status
 
+# from the node (node_name=popf_planning_interface)
+/popf_planner_interface/planner_output
+/popf_planner_interface/problem_instance
+/popf_planner_interface/start_planning/cancel
+/popf_planner_interface/start_planning/feedback
+/popf_planner_interface/start_planning/goal
+/popf_planner_interface/start_planning/result
+/popf_planner_interface/start_planning/status
 ```
 
 **services:**
 
 ```
+# from the include
+/rosplan_planner_interface/planning_server
+/rosplan_planner_interface/planning_server_params
 
+# from the node (node_name=popf_planning_interface)
+/popf_planner_interface/planning_server
+/popf_planner_interface/planning_server_params
 ```
 
 ## Launch File Statement
@@ -243,13 +264,69 @@ rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
 Launch file parameters:
 
 ```xml
-
+<arg name="domain_path"	
+	default="$(find pkg)/pddl/your_pddl_domain.pddl" />
+<arg name="problem_path"
+	default="$(find pkg)/pddl/your_pddl_problem.pddl" />
+<arg name="output"
+	default="screen" />
+<arg name="problem_instance_topic"
+	default="problem_instance" />
+<arg name="planner_out_topic"
+	default="planner_output" />
+<arg name="node_name"
+	default="node_name" />
+<arg name="data_path"
+	default="$(find pkg)/data/" />
 ```
 
 **How to launch the component:**
 
 ```xml
+<!-- planner interface -->
+<include file="$(find rosplan_planning_system)/launch/includes/planner_interface.launch">
+	
+	<arg name="domain_path"          value="$(arg domain_path)" />
+	<arg name="problem_path"         value="$(arg problem_path)" />
+	
+	<arg name="use_problem_topic"    value="true" />
+	<arg name="problem_topic"        value="/rosplan_problem_interface/$(arg problem_instance_topic)" />
+	<arg name="planner_topic"        value="$(arg planner_out_topic)" />
+	<arg name="data_path"            value="$(arg data_path)" />
+	<arg name="planner_command"      value="timeout 10 $(find rosplan_planning_system)/common/bin/popf DOMAIN PROBLEM" />
+	
+</include>
 
+<!-- 
+   type -> the planner
+
+Planners available:
+fd_planner_interface
+ff_planner_interface
+lpg_planner_interface
+metricff_planner_interface
+popf_planner_interface
+smt_planner_interface
+tfd_planner_interface
+-->
+<node name="$(arg node_name)" pkg="rosplan_planning_system" type="popf_planner_interface" 
+	respawn="false" output="$(arg output)>
+```
+
+### Trigger the planning
+
+the components waits for a signal, saying when to start searching the plan. 
+
+```bash
+rosservice call /rosplan_planner_interface/planning_server
+```
+
+### Retrieve the solution from topic
+
+The message type is a simple `std_msgs/String`. 
+
+```bash
+rostopic echo /rosplan_planner_interface/planner_output -p
 ```
 
 # Parsing Interface
