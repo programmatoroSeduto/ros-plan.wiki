@@ -354,13 +354,22 @@ rostopic echo /rosplan_planner_interface/planner_output -p
 Launch file parameters:
 
 ```xml
-
+<arg name="output"
+	default="screen" />
 ```
 
 **How to launch the component:**
 
 ```xml
+<!-- plan parsing -->
+<node name="rosplan_parsing_interface" pkg="rosplan_planning_system" type="pddl_simple_plan_parser" 
+respawn="false" output="$(arg output)">
+	
+	<param name="knowledge_base" value="rosplan_knowledge_base" />
+	<param name="planner_topic"  value="/rosplan_planner_interface/planner_output" />
+	<param name="plan_topic"     value="complete_plan" />
 
+</node>
 ```
 
 # Plan Dispatch
@@ -388,13 +397,23 @@ Launch file parameters:
 Launch file parameters:
 
 ```xml
-
+<arg name="output"
+	default="screen" />
 ```
 
 **How to launch the component:**
 
 ```xml
+<!-- plan dispatching -->
+<node name="rosplan_plan_dispatcher" pkg="rosplan_planning_system" type="pddl_simple_plan_dispatcher" 
+respawn="false" output="$(arg output)" >
 
+	<param name="knowledge_base"        value="rosplan_knowledge_base" />
+	<param name="plan_topic"            value="/rosplan_parsing_interface/complete_plan" />
+	<param name="action_dispatch_topic" value="action_dispatch" />
+	<param name="action_feedback_topic" value="action_feedback" />
+
+</node>
 ```
 
 # Flow -- KB to Problem Interface
