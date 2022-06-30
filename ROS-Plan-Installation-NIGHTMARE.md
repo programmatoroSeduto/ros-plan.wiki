@@ -437,7 +437,9 @@ In file included from /root/test_ws/src/rosplan/rosplan_dependencies/rddl_parser
 
 ## ISSUE 5 -- time for workarounds!
 
-🔗 [his branch](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel) should be a good base, already compiled for Kinetic.     
+🔗 [his branch](https://github.com/programmatoroSeduto/ros-plan/tree/rosplan-devel) should be a good base, already compiled for Kinetic.  
+
+🔗 in particular, here's the [pull request for Noetic](https://github.com/KCL-Planning/ROSPlan/pull/268/files)
 
 ```bash
 # run this inside the root folder of the workspace
