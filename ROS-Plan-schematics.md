@@ -340,13 +340,14 @@ rostopic echo /rosplan_planner_interface/planner_output -p
 **topics:**
 
 ```
-
+/rosplan_parsing_interface/complete_plan
 ```
 
 **services:**
 
 ```
-
+/rosplan_parsing_interface/parse_plan
+/rosplan_parsing_interface/parse_plan_from_file
 ```
 
 ## Launch File Statement
@@ -388,13 +389,22 @@ Remarks:
 **topics:**
 
 ```
-
+/rosplan_plan_dispatcher/action_dispatch
+/rosplan_plan_dispatcher/action_feedback
+/rosplan_plan_dispatcher/dispatch_plan_action/cancel
+/rosplan_plan_dispatcher/dispatch_plan_action/feedback
+/rosplan_plan_dispatcher/dispatch_plan_action/goal
+/rosplan_plan_dispatcher/dispatch_plan_action/result
+/rosplan_plan_dispatcher/dispatch_plan_action/status
 ```
 
 **services:**
 
 ```
-
+/rosplan_plan_dispatcher/cancel_dispatch
+/rosplan_plan_dispatcher/dispatch_plan
+/rosplan_plan_dispatcher/get_loggers
+/rosplan_plan_dispatcher/set_logger_level
 ```
 
 ## Launch File Statement
@@ -420,6 +430,12 @@ respawn="false" output="$(arg output)" >
 
 </node>
 ```
+
+Remarks:
+
+- `plan_topic` -- the input of the node
+- `action_dispatch_topic` -- specifies the topic on which the action messages will be published
+- `action_feedback_topic` --  specifies the topic on the failure or completion of actions will be published
 
 # Flow -- KB to Problem Interface
 
