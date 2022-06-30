@@ -598,7 +598,7 @@ namespace KCL_rosplan {
 #endif
 ```
 
-**Class Definition:**
+**Class Definition Template:**
 
 ```c++
 #include "pkg/actionname.h"
