@@ -27,7 +27,7 @@ Some remark:
 
 ![rosplan_demo_system](https://user-images.githubusercontent.com/49157912/176645960-9508f26f-8a0a-487c-b440-f4fd40560915.png)
 
-# Knowledge Base
+# ⚙️ Knowledge Base
 
 ## Knowledge Base -- Schematic
 
@@ -108,7 +108,7 @@ Remarks:
     - **false** : every not stated predicate in the problem file is assumed to be false
     - **true** : every not stated predicate in the problem file is *unknown*, then they will require explitic statement, otherwise the planner will raise an error. 
 
-# Problem Interface
+# ⚙️ Problem Interface
 
 ## Problem Interface -- schematics
 
@@ -451,7 +451,7 @@ rosplan_dispatch_msgs/ActionDispatch[] plan
   float32 dispatch_time
 ```
 
-# Plan Dispatch
+# ⚙️ Plan Dispatch
 
 ## Plan Dispatch -- Schematic
 
