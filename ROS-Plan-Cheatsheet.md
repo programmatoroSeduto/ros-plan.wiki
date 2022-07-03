@@ -218,7 +218,7 @@ rostopic echo /rosplan_problem_interface/problem_instance -n 1 -p
 
 `-p` simply prints the output in a more pretty format, nothing special. `-n 1` print just one message (each message is the same). 
 
-# Planner Interface
+# ⚙️ Planner Interface
 
 ## Planner Interface -- Schematic
 
@@ -329,7 +329,7 @@ The message type is a simple `std_msgs/String`.
 rostopic echo /rosplan_planner_interface/planner_output -p
 ```
 
-# Parsing Interface
+# ⚙️ Parsing Interface
 
 ## Parsing Interface -- Schematic
 
