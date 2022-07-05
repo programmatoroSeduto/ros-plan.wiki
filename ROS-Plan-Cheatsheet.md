@@ -274,7 +274,7 @@ Launch file parameters:
 	default="problem_instance" />
 <arg name="planner_out_topic"
 	default="planner_output" />
-<arg name="node_name"
+<arg name="planner_node_name"
 	default="node_name" />
 <arg name="data_path"
 	default="$(find pkg)/data/" />
@@ -309,7 +309,7 @@ popf_planner_interface
 smt_planner_interface
 tfd_planner_interface
 -->
-<node name="$(arg node_name)" pkg="rosplan_planning_system" type="popf_planner_interface" 
+<node name="$(arg planner_node_name)" pkg="rosplan_planning_system" type="popf_planner_interface" 
 	respawn="false" output="$(arg output)" />
 ```
 
