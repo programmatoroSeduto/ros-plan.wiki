@@ -570,6 +570,10 @@ The header file shall be placed into the folder `/include/pkgname` of your packa
 
 **Header template:** (file `actionname.h`)
 
+🔗 header of the father [class `RPActionInterface`](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h)
+
+🔗 implementation of the father [class `RPActionInterface`](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/src/ActionInterface/RPActionInterface.cpp)
+
 ```c++
 #include <ros/ros.h>
 #include <vector>
