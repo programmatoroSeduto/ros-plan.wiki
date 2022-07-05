@@ -107,3 +107,31 @@ diagnostic_msgs/KeyValue[] information
 ```
 
 Note that, if `ACTION_PRECONDITION_FALSE` is sent, it means that there's something unexpected occurred in executing the plan!
+
+# Implementation Templates
+
+## Standard Implementation
+
+see [this link](https://github.com/programmatoroSeduto/ros-plan/wiki/ROS-Plan-Cheatsheet#how-to-implement-a-action-effect-in-c)
+
+## Non-standard implementation
+
+In case you don't want to use the standard implementation of the node, here's a minimal template of ROSPlan action. 
+
+**Header file**:
+
+```c++
+
+```
+
+**class file**:
+
+```c++
+
+```
+
+**ROS node**:
+
+```c++
+
+```
