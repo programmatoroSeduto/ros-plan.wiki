@@ -313,6 +313,29 @@ tfd_planner_interface
 	respawn="false" output="$(arg output)" />
 ```
 
+### Where are the planners?
+
+You ca find the executables of the planners in `(ROSPlan package folder)/rosplan_planning_system/common/bin/`. They are:
+
+- popf
+    
+    - it doesn't support many parts of the ADL specification
+        
+- Metric-FF
+- Contingent-FF
+- PANDA (jar file)
+- prost (probabilistic planning, available in various versions)
+
+each of them should have its interface, hence it is enough to give the name of the interface depending on the planner you're applying, but remember that *you shall give a `planner_command` calling the planner you want to use*. 
+
+### How to write the planner_command
+
+writing the argument is easy: it's exactly as calling the planner from the console. 
+
+- `timeout <time> <cmd>` is a shell utility that executes what specified by the <cmd> but within <time> seconds. It is useful when the application you're using doesn't support such functionality. For further infos, write `timeout --help` in a shell. 
+- `DOMAIN` is replaced with the domain path file inside the interface
+- the same replacement happens for `PROBLEM`
+
 ### Trigger the planning
 
 the components waits for a signal, saying when to start searching the plan. 
