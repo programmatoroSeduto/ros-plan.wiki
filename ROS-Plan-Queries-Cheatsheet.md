@@ -333,6 +333,8 @@ bool is_sensed
 
 ### MSG -- KnowledgeItem
 
+see also [diagnostic_msgs/KeyValue](http://docs.ros.org/en/lunar/api/diagnostic_msgs/html/msg/KeyValue.html)
+
 ```
 # A knowledge item used to represent a piece of the state in ROSPlan
 
