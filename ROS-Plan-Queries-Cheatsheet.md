@@ -131,11 +131,9 @@ it returns only the names of the objects belonging to these instances. There are
 
 this service could be applied only for retrieving the objects. 
 
-### SRV GET -- values of predicated and functions
+### SRV GET -- values of predicated
 
-**it doesn't work with the functionals!** 
-
-this service enables to retrieve the values of both predicates and fluents. 
+this service enables to retrieve the values of the predicates. 
 
 **complete name** : /rosplan_knowledge_base/state/propositions
 
@@ -174,18 +172,32 @@ attributes:
       grounded: False
 ```
 
+in particular,
+
+- `res.attributes[]..values[].key` is the name of the parameter
+- `res.attributes[]..values[].value` is the object instance, value of the argument
+
 **very important to note that** this service returns only the predicates with a true value, which means that the false predicates aren't returned. 
 
-**knowledge types** :
-
-- (1) predicate
-- (2) fluent
-
-**predicates by shell**: if empty, it returns the entire set of rue predicates. 
+**predicates by shell**: if `predicate_name: ''`, it returns the entire set of true predicates. 
 
 ```
 rosservice call /rosplan_knowledge_base/state/propositions "predicate_name: ''"
 ```
+
+### SRV GET -- values of fluents
+
+**complete name** : /rosplan_knowledge_base/domain/functions
+
+**srv type** : rosplan_knowledge_msgs/GetAttributeService
+
+In particular, 
+
+- `res.attributes[].knowledge_name` is always 2
+- `res.attributes[].attribute_name` is the name of the fluent
+- `res.attributes[].function_value` is the value of the fluent
+
+the system returns both zero and non-zero fluents. 
 
 ### SRV GET -- goal
 
