@@ -13,10 +13,14 @@
 	default="problem_instance" />
 <arg name="planner_out_topic"
 	default="planner_output" />
-<arg name="node_name"
+<arg name="planner_node_name"
 	default="node_name" />
+<arg name="planner_shell_command"
+	default="timeout 10 $(find rosplan_planning_system)/common/bin/popf DOMAIN PROBLEM" />
 <arg name="data_path"
 	default="$(find pkg)/data" />
+<arg name="planner_node_interface"
+	default="popf_planner_interface" />
 ```
 
 # Overall Arch
@@ -276,8 +280,12 @@ Launch file parameters:
 	default="planner_output" />
 <arg name="planner_node_name"
 	default="node_name" />
+<arg name="planner_shell_command"
+	default="timeout 10 $(find rosplan_planning_system)/common/bin/popf DOMAIN PROBLEM" />
 <arg name="data_path"
 	default="$(find pkg)/data/" />
+<arg name="planner_node_interface"
+	default="popf_planner_interface" />
 ```
 
 **How to launch the component:**
@@ -293,7 +301,7 @@ Launch file parameters:
 	<arg name="problem_topic"        value="/rosplan_problem_interface/$(arg problem_instance_topic)" />
 	<arg name="planner_topic"        value="$(arg planner_out_topic)" />
 	<arg name="data_path"            value="$(arg data_path)" />
-	<arg name="planner_command"      value="timeout 10 $(find rosplan_planning_system)/common/bin/popf DOMAIN PROBLEM" />
+	<arg name="planner_command"      value="$(arg planner_shell_command)" />
 	
 </include>
 
@@ -309,13 +317,13 @@ popf_planner_interface
 smt_planner_interface
 tfd_planner_interface
 -->
-<node name="$(arg planner_node_name)" pkg="rosplan_planning_system" type="popf_planner_interface" 
+<node name="$(arg planner_node_name)" pkg="rosplan_planning_system" type="$(arg planner_node_interface)" 
 	respawn="false" output="$(arg output)" />
 ```
 
 ### Where are the planners?
 
-You ca find the executables of the planners in `(ROSPlan package folder)/rosplan_planning_system/common/bin/`. They are:
+You can find the executables of the planners in `(ROSPlan package folder)/rosplan_planning_system/common/bin/`. They are:
 
 - popf
     
