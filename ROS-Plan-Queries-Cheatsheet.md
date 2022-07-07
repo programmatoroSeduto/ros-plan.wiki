@@ -17,8 +17,14 @@
 **services:**
 
 ```bash
+
+## === USEFUL SERVICES === ##
+# clear the actual problem instance
 /rosplan_knowledge_base/clear
+# make more complex queries to the knowledge base
 /rosplan_knowledge_base/query_state
+# update with a single call
+/rosplan_knowledge_base/update
 
 ## === DOMAIN SERVICES === ##
 /rosplan_knowledge_base/domain/name
@@ -43,9 +49,6 @@
 /rosplan_knowledge_base/update_constraints_oneof
 /rosplan_knowledge_base/update_sensed_predicates
 
-## === OTHERS === ##
-/rosplan_knowledge_base/get_loggers
-/rosplan_knowledge_base/set_logger_level
 ```
 
 ### SRV GET -- /rosplan_knowledge_base/domain/name
@@ -265,6 +268,22 @@ uint8 EXPRESSION=3
 uint8 INEQUALITY=4
 ```
 
+### SRV GET -- queries
+
+**recommended to use the queries when interrogating the knowledge base** to not overcomplicate the procedures. 
+
+**complete name** : /rosplan_knowledge_base/query_state
+
+**srv type** : rosplan_knowledge_msgs/KnowledgeQueryService
+
+```
+rosplan_knowledge_msgs/KnowledgeItem[] knowledge
+---
+bool all_true
+bool[] results
+rosplan_knowledge_msgs/KnowledgeItem[] false_knowledge
+```
+
 ## Interfaces
 
 - **KB Services located at** /root/ros_ws/src/ROSPlan/rosplan_knowledge_msgs/srv
@@ -387,6 +406,105 @@ rosplan_knowledge_msgs/ExprComposite expr
 #-----------
 
 rosplan_knowledge_msgs/DomainInequality ineq
+```
+
+structure of the message, as it appears on the `rossrv show`:
+
+```
+uint8 INSTANCE=0
+uint8 FACT=1
+uint8 FUNCTION=2
+uint8 EXPRESSION=3
+uint8 INEQUALITY=4
+uint8 knowledge_type
+time initial_time
+bool is_negative
+string instance_type
+string instance_name
+string attribute_name
+diagnostic_msgs/KeyValue[] values
+  string key
+  string value
+float64 function_value
+string optimization
+rosplan_knowledge_msgs/ExprComposite expr
+  rosplan_knowledge_msgs/ExprBase[] tokens
+    uint8 CONSTANT=0
+    uint8 FUNCTION=1
+    uint8 OPERATOR=2
+    uint8 SPECIAL=3
+    uint8 ADD=0
+    uint8 SUB=1
+    uint8 MUL=2
+    uint8 DIV=3
+    uint8 UMINUS=4
+    uint8 HASHT=0
+    uint8 TOTAL_TIME=1
+    uint8 DURATION=2
+    uint8 expr_type
+    float64 constant
+    rosplan_knowledge_msgs/DomainFormula function
+      string name
+      diagnostic_msgs/KeyValue[] typed_parameters
+        string key
+        string value
+    uint8 op
+    uint8 special_type
+rosplan_knowledge_msgs/DomainInequality ineq
+  uint8 GREATER=0
+  uint8 GREATEREQ=1
+  uint8 LESS=2
+  uint8 LESSEQ=3
+  uint8 EQUALS=4
+  uint8 comparison_type
+  rosplan_knowledge_msgs/ExprComposite LHS
+    rosplan_knowledge_msgs/ExprBase[] tokens
+      uint8 CONSTANT=0
+      uint8 FUNCTION=1
+      uint8 OPERATOR=2
+      uint8 SPECIAL=3
+      uint8 ADD=0
+      uint8 SUB=1
+      uint8 MUL=2
+      uint8 DIV=3
+      uint8 UMINUS=4
+      uint8 HASHT=0
+      uint8 TOTAL_TIME=1
+      uint8 DURATION=2
+      uint8 expr_type
+      float64 constant
+      rosplan_knowledge_msgs/DomainFormula function
+        string name
+        diagnostic_msgs/KeyValue[] typed_parameters
+          string key
+          string value
+      uint8 op
+      uint8 special_type
+  rosplan_knowledge_msgs/ExprComposite RHS
+    rosplan_knowledge_msgs/ExprBase[] tokens
+      uint8 CONSTANT=0
+      uint8 FUNCTION=1
+      uint8 OPERATOR=2
+      uint8 SPECIAL=3
+      uint8 ADD=0
+      uint8 SUB=1
+      uint8 MUL=2
+      uint8 DIV=3
+      uint8 UMINUS=4
+      uint8 HASHT=0
+      uint8 TOTAL_TIME=1
+      uint8 DURATION=2
+      uint8 expr_type
+      float64 constant
+      rosplan_knowledge_msgs/DomainFormula function
+        string name
+        diagnostic_msgs/KeyValue[] typed_parameters
+          string key
+          string value
+      uint8 op
+      uint8 special_type
+  bool grounded
+
 ```
 
 ### SRV -- GetAttributeService
