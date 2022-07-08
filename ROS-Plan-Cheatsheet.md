@@ -7,6 +7,8 @@
 	default="$(find pkg)/pddl/your_pddl_domain.pddl" />
 <arg name="problem_path"
 	default="$(find pkg)/pddl/your_pddl_problem.pddl" />
+<arg name="output_problem_path"
+	default="$(find pkg)/pddl/OUT_your_pddl_problem.pddl" />
 <arg name="output"
 	default="screen" />
 <arg name="problem_instance_topic"
@@ -144,11 +146,15 @@ Launch file parameters:
 	default="$(find pkg)/pddl/your_pddl_domain.pddl" />
 <arg name="problem_path"
 	default="$(find pkg)/pddl/your_pddl_problem.pddl" />
+<arg name="output_problem_path"
+	default="$(find pkg)/pddl/OUT_your_pddl_problem.pddl" />
 <arg name="problem_instance_topic"
 	default="problem_instance" />
 ```
 
 **How to launch the Problem Interface:**
+
+:warning: Note that the `problem_path` here is the *output path*, and not the input one! :warning:
 
 ```xml
 <!-- problem generation -->
@@ -156,7 +162,7 @@ Launch file parameters:
 
 	<arg name="knowledge_base"   value="rosplan_knowledge_base" />
 	<arg name="domain_path"      value="$(arg domain_path)" />
-	<arg name="problem_path"     value="$(arg problem_path)" />
+	<arg name="problem_path"     value="$(arg output_problem_path)" />
 	
 	<arg name="problem_topic"    value="$(arg problem_instance_topic)" />
 
