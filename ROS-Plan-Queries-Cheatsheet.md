@@ -242,10 +242,14 @@ string problem_string
 
 **srv type** : rosplan_knowledge_msgs/KnowledgeUpdateService
 
+🔗 see [the code](https://github.com/KCL-Planning/ROSPlan/blob/2f77fee70a1e8dd8f66d467c097e154a1e8eaaad/rosplan_knowledge_base/src/KnowledgeBase.cpp#L140) for understanding the effects of the commands here. 
+
+🔗 [here](https://github.com/KCL-Planning/ROSPlan/blob/2f77fee70a1e8dd8f66d467c097e154a1e8eaaad/rosplan_knowledge_base/src/KnowledgeBase.cpp#L236) is the function which removes a knowledge item. 
+
 ```
-uint8 ADD_KNOWLEDGE=0
+uint8 ADD_KNOWLEDGE=0      # add a new knowledge item : predicate, function
 uint8 ADD_GOAL=1
-uint8 REMOVE_KNOWLEDGE=2
+uint8 REMOVE_KNOWLEDGE=2   # 
 uint8 REMOVE_GOAL=3
 uint8 ADD_METRIC=4
 uint8 REMOVE_METRIC=5
