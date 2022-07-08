@@ -290,6 +290,142 @@ bool[] results
 rosplan_knowledge_msgs/KnowledgeItem[] false_knowledge
 ```
 
+**reading predicates** : if you're sure that the predicate you're asking for is unique, use the field `response.all_true`; or also `.response.results[]` showing each truth value. 
+
+**reading fluents** : not working, unfortunately. See this simple test: 
+
+```
+root@dbfbde77a543:~/ros_ws# rosservice call /rosplan_knowledge_base/query_state "knowledge:
+- knowledge_type: 2
+  initial_time: {secs: 0, nsecs: 0}
+  is_negative: false
+  instance_type: ''
+  instance_name: ''
+  attribute_name: 'f-non-zero'
+  values:
+  - {key: '', value: ''}
+  function_value: 0.0
+  optimization: ''
+  expr:
+    tokens:
+    - expr_type: 0
+      constant: 0.0
+      function:
+        name: ''
+        typed_parameters:
+        - {key: '', value: ''}
+      op: 0
+      special_type: 0
+  ineq:
+    comparison_type: 0
+    LHS:
+      tokens:
+      - expr_type: 0
+        constant: 0.0
+        function:
+          name: ''
+          typed_parameters:
+          - {key: '', value: ''}
+        op: 0
+        special_type: 0
+    RHS:
+      tokens:
+      - expr_type: 0
+        constant: 0.0
+        function:
+          name: ''
+          typed_parameters:
+          - {key: '', value: ''}
+        op: 0
+        special_type: 0
+    grounded: false" 
+all_true: False
+results: [False]
+false_knowledge: 
+  - 
+    knowledge_type: 2
+    initial_time: 
+      secs: 0
+      nsecs:         0
+    is_negative: False
+    instance_type: ''
+    instance_name: ''
+    attribute_name: "f-non-zero"
+    values: 
+      - 
+        key: ''
+        value: ''
+    function_value: 0.0
+    optimization: ''
+    expr: 
+      tokens: 
+        - 
+          expr_type: 0
+          constant: 0.0
+          function: 
+            name: ''
+            typed_parameters: 
+              - 
+                key: ''
+                value: ''
+          op: 0
+          special_type: 0
+    ineq: 
+      comparison_type: 0
+      LHS: 
+        tokens: 
+          - 
+            expr_type: 0
+            constant: 0.0
+            function: 
+              name: ''
+              typed_parameters: 
+                - 
+                  key: ''
+                  value: ''
+            op: 0
+            special_type: 0
+      RHS: 
+        tokens: 
+          - 
+            expr_type: 0
+            constant: 0.0
+            function: 
+              name: ''
+              typed_parameters: 
+                - 
+                  key: ''
+                  value: ''
+            op: 0
+            special_type: 0
+      grounded: False
+root@dbfbde77a543:~/ros_ws# rosservice call /rosplan_knowledge_base/state/functions "predicate_name: 'f-non-zero'" 
+attributes: 
+  - 
+    knowledge_type: 2
+    initial_time: 
+      secs: 1657285126
+      nsecs:  52188800
+    is_negative: False
+    instance_type: ''
+    instance_name: ''
+    attribute_name: "f-non-zero"
+    values: []
+    function_value: 6.0
+    optimization: ''
+    expr: 
+      tokens: []
+    ineq: 
+      comparison_type: 0
+      LHS: 
+        tokens: []
+      RHS: 
+        tokens: []
+      grounded: False
+root@dbfbde77a543:~/ros_ws# 
+
+```
+
 ## Interfaces
 
 - **KB Services located at** /root/ros_ws/src/ROSPlan/rosplan_knowledge_msgs/srv
