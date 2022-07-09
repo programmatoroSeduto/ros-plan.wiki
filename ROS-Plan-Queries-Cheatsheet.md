@@ -194,6 +194,17 @@ rosservice call /rosplan_knowledge_base/state/propositions "predicate_name: ''"
 
 **srv type** : rosplan_knowledge_msgs/GetAttributeService
 
+```
+# PDDL problem generation; service(2/3):
+# Get all facts (or functions) by predicate name (or function name).
+# The results are passed as an array of KnowledgeItems
+# The array of initial_time is used for TILs and TIFs not yet active
+string predicate_name
+---
+rosplan_knowledge_msgs/KnowledgeItem[] attributes
+
+```
+
 In particular, 
 
 - `res.attributes[].knowledge_name` is always 2
@@ -659,4 +670,17 @@ rosplan_knowledge_msgs/DomainInequality ineq
 string predicate_name
 ---
 rosplan_knowledge_msgs/KnowledgeItem[] attributes
+```
+
+### rosplan_knowledge_msgs/GetAttributeService
+
+```
+# PDDL problem generation; service(2/3):
+# Get all facts (or functions) by predicate name (or function name).
+# The results are passed as an array of KnowledgeItems
+# The array of initial_time is used for TILs and TIFs not yet active
+string predicate_name
+---
+rosplan_knowledge_msgs/KnowledgeItem[] attributes
+
 ```
