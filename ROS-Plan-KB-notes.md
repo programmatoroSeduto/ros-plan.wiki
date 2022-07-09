@@ -78,6 +78,8 @@ for them, please contact the authors to discuss it with them, who may be able to
 extend the planner to meet your needs.
 ```
 
+the funny thing is that *the planners support ADL, but KB does not!* And, since KB parses the problem, there's no way to parse things like classical planning, unless you don't want to throw away most of the ROS Plan framework. 
+
 ## Available Planners
 
 **Attention** : Better to use POPF, as suggested in the official tutorial. 
