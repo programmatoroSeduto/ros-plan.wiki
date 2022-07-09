@@ -2,7 +2,7 @@
 
 Unfortunately, the ROS Plan knowledge base is able only to parse a very particular, limited version of the PDDL. And worse, this doesn't seem to appear in any documentation about ROS Plan! 
 
-## validation wit Parser
+## validation with Parser
 
 from inside the folder `(package robocluedo_rosplan_interface)/pddl/` run the command
 
