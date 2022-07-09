@@ -82,7 +82,7 @@ extend the planner to meet your needs.
 
 **Attention** : Better to use POPF, as suggested in the official tutorial. 
 
-## POPF help
+### POPF help
 
 see [popf infos](https://planning.wiki/ref/planners/popf)
 
@@ -142,7 +142,7 @@ timeout 10 <popf_path>/popf -v2 DOMAIN PROBLEM > plan.pddl
 <popf_path>/popf -n -v2 DOMAIN PROBLEM > plan.pddl
 ```
 
-## Metric-ff help
+### Metric-ff help
 
 see [Metric-FF on planning.wiki](https://planning.wiki/ref/planners/metricff)
 
