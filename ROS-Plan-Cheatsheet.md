@@ -35,6 +35,8 @@ Some remark:
 
 # ⚙️ Knowledge Base
 
+☝️ **notice that** the problem reading parsing and loading is performed by the Knowledge Base, and not by the problem interface. The node takes a very particular subversion of PDDL, see the notes. 
+
 ## Knowledge Base -- Schematic
 
 ![rosplan_knowledge_base](https://user-images.githubusercontent.com/49157912/176646109-e381b448-ff35-42fe-8ae9-d6eebce356a0.png)
@@ -154,14 +156,16 @@ Launch file parameters:
 
 **How to launch the Problem Interface:**
 
-:warning: Note that the `problem_path` here is the *output path*, and not the input one! :warning:
+⚠️ *Don't use `domain_path`*! If given, the component will read the problem **from the KB** and overwrite the problem file! 
+
+☝️ use this component only for publishing a problem out of the topic immediately before planning.
 
 ```xml
 <!-- problem generation -->
 <include file="$(find rosplan_planning_system)/launch/includes/problem_interface.launch">
 
 	<arg name="knowledge_base"   value="rosplan_knowledge_base" />
-	<arg name="domain_path"      value="$(arg domain_path)" />
+	<!-- <arg name="domain_path"      value="$(arg domain_path)" /> -->
 	<arg name="problem_path"     value="$(arg output_problem_path)" />
 	
 	<arg name="problem_topic"    value="$(arg problem_instance_topic)" />
