@@ -10,6 +10,22 @@ from inside the folder `(package robocluedo_rosplan_interface)/pddl/` run the co
 ./parser <domain file> <(opt) problem file>
 ```
 
+## solution with popf
+
+the repository contains a already compiled version of the planner popf. In case is doesn't work, you can find another executable in the folder `<tour workspace>/src/ROSPlan/rosplan_planning_system/common/bin/`. 
+
+```bash
+<path>/popf DOMAIN PROBLEM
+```
+
+some useful options:
+
+- `-n` search for many solutions (optimal search)
+- `-v2` verbose option
+- `-LP2` another verbose option
+- `-b` disable best-first-search; often it couldn't solve the plan with this method
+- `-T` in the case of the robocluedo project, it helped me to speed up the planning process
+
 ## Specific rules for the PDDL in ROS Plan
 
 you can set the planner in a suitable way for your application by the `planner_command` parameter in the planner interface. BUT the knowledge base node is able to interpret a non-standard particular version of PDDL, otherwise it closes unexpectedly. 
@@ -40,6 +56,55 @@ you can set the planner in a suitable way for your application by the `planner_c
 
 - you cannot use `(not ...)` inside the goal statement: the planner doesn't fully support `:adl` requirement. 
 
+- **don't use the upper case characters!** ROSPlan poorly supports the uppercase letters, and sometimes it returns lower-case names instead of the expected upper-case ones, making the query to fail without reason. 
+	
+	here's an example of this nasty feature. let's suppose to have written this in the problem file:
+	
+	```lisp
+	(h-open ID1 )
+		(= (h-count-who ID1 ) 0)
+		(= (h-count-where ID1 ) 0)
+		(= (h-count-what ID1 ) 0)
+	(h-open ID2 )
+		(= (h-count-who ID2 ) 0)
+		(= (h-count-where ID2 ) 0)
+		(= (h-count-what ID2 ) 0)
+	(h-open ID3 )
+		(= (h-count-who ID3 ) 0)
+		(= (h-count-where ID3 ) 0)
+		(= (h-count-what ID3 ) 0)
+	(h-open ID4 )
+		(= (h-count-who ID4 ) 0)
+		(= (h-count-where ID4 ) 0)
+		(= (h-count-what ID4 ) 0)
+	(h-open ID5 )
+		(= (h-count-who ID5 ) 0)
+		(= (h-count-where ID5 ) 0)
+		(= (h-count-what ID5 ) 0)
+	(h-open ID6 )
+		(= (h-count-who ID6 ) 0)
+		(= (h-count-where ID6 ) 0)
+		(= (h-count-what ID6 ) 0)
+	```
+	
+	but, after a simple test, we discover that the knowledge base returns this instead. Here is a simple query, which fails because of this buggy, not documented behaviour of the knowledge base:
+	
+	```lisp
+	[ INFO] [1657462216.628493200]: [kb_tools] kb_tools::get_fluent( h-count-who, id=ID1 )
+	[ INFO] [1657462216.638314500]: [kb_tools] kb_tools::get_fluent FROM SERVICE: 
+	[0]	(h-count-who, id=id1)
+	[1]	(h-count-who, id=id2)
+	[2]	(h-count-who, id=id3)
+	[3]	(h-count-who, id=id4)
+	[4]	(h-count-who, id=id5)
+	[5]	(h-count-who, id=id6)
+
+	[ INFO] [1657462216.638412900]: [kb_tools] kb_tools::get_fluent( CALL SUCCESS with return 0 (success=0)
+	[ INFO] [1657462216.638467900]: [kb_tools] kb_tools::ok( ) !!! FAILURE !!!
+	```
+	
+	whatever query fails with this return! beautiful ROSPlan ... 
+
 ## Durative Actions - the right syntax
 
 ```lisp
@@ -55,6 +120,26 @@ you can set the planner in a suitable way for your application by the `planner_c
 	)
 )
 ```
+
+## Issue in the problem preprocessing
+
+even with a perfect PDDL code, the planner, after the preprocessing phase, could complain a mysterious syntax error... 
+
+maybe you wrote this in the original problem:
+
+```lisp
+(:goal (my-predicate ))
+```
+
+ROSPlan will process it into this:
+
+```lisp
+(:goal (and (my-predicate )))
+```
+
+*that is syntactically wrong!* It explains the strange message. 
+
+**but notice that** this is just a warning, therefore you can skip it. 
 
 ## ADL support
 
