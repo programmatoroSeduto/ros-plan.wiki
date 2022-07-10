@@ -719,6 +719,25 @@ int main(int argc, char **argv)
 </node>
 ```
 
+### How to trigger the dispatcher
+
+**empty request**, it's just a signal. 
+
+**blocking service** : wait until the plan dispatcher has finished with a outcome that can be true or false. 
+
+```bash
+rosservice call /rosplan_plan_dispatcher/dispatch_plan
+```
+
+**type** : rosplan_dispatch_msgs/DispatchService
+
+```
+---
+bool success
+bool goal_achieved
+
+```
+
 # Flow -- KB to Problem Interface
 
 ![tutorial_01](https://user-images.githubusercontent.com/49157912/176647999-13f7a1b4-d061-4a42-b0cb-51b99302191c.png)
